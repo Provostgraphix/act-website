@@ -1,0 +1,61 @@
+# Content editor settings (Decap CMS)
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPOSITORY-NAME   # change this to the real GitHub repository
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: website
+    label: Website
+    files:
+      - name: site
+        label: Main page text and contact details
+        file: content/site.json
+        fields:
+          - { label: Main headline, name: hero_title, widget: string }
+          - { label: Intro text under the headline, name: hero_text, widget: text }
+          - label: Three-year goals
+            name: goals
+            widget: list
+            min: 3
+            max: 3
+            summary: "{{fields.number}} - {{fields.label}}"
+            fields:
+              - { label: Number (for example 30%), name: number, widget: string }
+              - { label: Description, name: label, widget: string }
+          - { label: Address, name: address, widget: text, hint: "Press Enter for a new line" }
+          - { label: Phone and WhatsApp, name: phone, widget: string, hint: "Add the country code, for example +232..., for numbers outside the USA" }
+          - { label: Email, name: email, widget: string, required: false, hint: "Leave empty until the email address is ready" }
+          - { label: Facebook, name: facebook, widget: string }
+          - { label: LinkedIn, name: linkedin, widget: string }
+          - { label: Donate page text, name: donate_text, widget: text }
+      - name: news
+        label: News and events
+        file: content/news.json
+        fields:
+          - label: News and events
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Type, name: type, widget: select, options: ["News", "Event"] }
+              - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: Text, name: body, widget: text }
+      - name: gallery
+        label: Gallery (photos and videos)
+        file: content/gallery.json
+        fields:
+          - label: Photos and videos
+            name: items
+            widget: list
+            summary: "{{fields.type}}: {{fields.title}}"
+            fields:
+              - { label: Type, name: type, widget: select, options: ["Photo", "Video"] }
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: Short description, name: caption, widget: string, required: false }
+              - { label: Photo or video file, name: file, widget: file, required: false, hint: "Upload a photo here. For a video, paste a YouTube link below (best), or upload a short video file." }
+              - { label: YouTube link (for videos), name: video_link, widget: string, required: false }
